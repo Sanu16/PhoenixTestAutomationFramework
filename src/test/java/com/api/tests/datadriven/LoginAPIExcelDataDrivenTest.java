@@ -20,10 +20,10 @@ public class LoginAPIExcelDataDrivenTest {
 		groups ={"api","regressio","datadriven"},
 		dataProviderClass = com.dataproviders.DataProviderUtils.class,
 		dataProvider = "LoginApiExcelDataProvider")
-public void loginApiTest(UserCredentials userCredentials)  {
+public void loginApiTest(UserBean userBean)  {
 	
 		given()
-			.spec(requestSpec(userCredentials))
+			.spec(requestSpec(userBean))
 			
 		.when()
 			.post("login")
