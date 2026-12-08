@@ -1,49 +1,46 @@
 package com.api.utils;
 
 import java.io.IOException;
+import org.apache.poi.ss.usermodel.Cell;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Iterator;
+import java.util.List;
 
 import org.apache.poi.xssf.usermodel.XSSFCell;
 import org.apache.poi.xssf.usermodel.XSSFRow;
 import org.apache.poi.xssf.usermodel.XSSFSheet;
 import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.openxmlformats.schemas.presentationml.x2006.main.CTCustomerDataList;
+
+import com.api.request.model.UserCredentials;
+import com.dataproviders.api.bean.UserBean;
+import com.poiji.bind.Poiji;
 
 public class ExcelReaderUtil {
+	private ExcelReaderUtil() {
 
-	public static void main(String[] args) throws IOException {
+	}
+
+	public static <T> Iterator<T> loadTestData(String xlsxFile,String sheetName, Class<T> clazz)  {
 		// APACHE POI OOXML LIB
 
 		InputStream is = Thread.currentThread().getContextClassLoader()
 				.getResourceAsStream("testData/PhoenixTestData.xlsx");
 
-		XSSFWorkbook myWorkBook = new XSSFWorkbook(is);
+		XSSFWorkbook myWorkBook = null;
+		try {
+			myWorkBook = new XSSFWorkbook(is);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
 		// focus on sheet
 
-		XSSFSheet mySheet = myWorkBook.getSheet("LoginTestData");
+		XSSFSheet mySheet = myWorkBook.getSheet(sheetName);//"LoginTestData"
 		
-		  XSSFRow myRow; 
-		  XSSFCell myCell; 
-		  
-		 
-		
-		
-		int lastRowIndex= mySheet.getLastRowNum();
-		System.out.println(lastRowIndex);
-		
-		XSSFRow rowHeader= mySheet.getRow(0);
-		int lastIndexOfCol=rowHeader.getLastCellNum()-1; //it return the total number of col
-		System.out.println(lastIndexOfCol);
-		
-		for(int rowIndex=0; rowIndex<=lastRowIndex;rowIndex++) {
-			for( int colIndex=0;colIndex<=lastIndexOfCol;colIndex++) {
-				//System.out.println(rowIndex + " "+ colIndex );
-				myRow=mySheet.getRow(rowIndex);
-				myCell=myRow.getCell(colIndex);
-				System.out.print(myCell + " ");
-			}
-			System.out.println("");
-		}
+		List<T> dataList=Poiji.fromExcel(mySheet, clazz);
+		return dataList.iterator();
 
 	}
-
 }
