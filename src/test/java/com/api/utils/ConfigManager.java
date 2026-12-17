@@ -21,6 +21,7 @@ public class ConfigManager {
 	static {
 		env = System.getProperty("env", "qa");
 		env = env.toLowerCase().trim();
+		System.out.println("Running Test in Env" + env);
 		//Arrow operator from java 14
 		switch (env) {
 		case "dev" -> path = "config/config.dev.properties";
