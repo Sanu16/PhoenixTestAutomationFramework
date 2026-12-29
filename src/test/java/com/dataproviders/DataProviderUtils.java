@@ -13,6 +13,7 @@ import com.api.utils.CSVReaderUtil;
 import com.api.utils.ExcelReaderUtil;
 import com.api.utils.FakerDataGenerator;
 import com.api.utils.JsonReaderUtil;
+import com.database.doa.CreateJobPayloadDao;
 import com.dataproviders.api.bean.CreateJobBean;
 import com.dataproviders.api.bean.UserBean;
 
@@ -78,5 +79,17 @@ public class DataProviderUtils {
 			
 		}
 		return payLoadList.iterator();
+	}
+	
+	@DataProvider(name = "createJobApiDBDataProvider",parallel = true)
+	public static Iterator<CreateJobPayload> createJobApiDBDataProvider() {
+		List<CreateJobBean> beanList=CreateJobPayloadDao.getCreateJobPayloadData();
+		List<CreateJobPayload> payloadList= new ArrayList<CreateJobPayload>();
+		
+		for(CreateJobBean createJobBean:beanList) {
+			CreateJobPayload payload= CreateJobBeanMapper.mapper(createJobBean);
+			payloadList.add(payload);
+		}
+		return payloadList.iterator();
 	}
 }
